@@ -41,7 +41,7 @@ func get_ip(record_type string) string {
 	} else if record_type == "AAAA" {
 		urls = urls[2:]
 	} else {
-		curr_ip = ""
+		urls = urls[0:2] // if unknown record type , assumes "A"
 	}
 	for _, url := range urls {
 		curr_ip = fetchURL(url)
@@ -83,16 +83,7 @@ func get_secrets(KEY string) string {
 	return os.Getenv(KEY)
 }
 
-func main() {
-
-	endpoint := get_secrets("ENDPOINT") //os.Getenv("ENDPOINT")
-	record_type := get_secrets("RECORD_TYPE")
-	api_key := get_secrets("API_KEY")
-	secret_api_key := get_secrets("SECRET_API_KEY")
-	domain := get_secrets("DOMAIN")
-	subdomain := get_secrets("SUBDOMAIN")
-	ttl := get_secrets("TTL") //os.Getenv("TTL")
-
+func ddnsUpdate() {
 	// Set file permissions: 0644 means read/write for owner, read for others
 	permissions := os.FileMode(0644)
 
