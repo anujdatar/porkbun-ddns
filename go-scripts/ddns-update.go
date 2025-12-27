@@ -72,11 +72,9 @@ func update_ip(url string, jsonData []byte) bool {
 }
 
 func get_secrets(KEY string) string {
-	file_path := KEY + "_FILE"
+	path := os.Getenv(KEY + "_FILE")
 
-	path := os.Getenv(file_path)
-
-	if file_path != "" {
+	if path != "" {
 		data, err := os.ReadFile(path)
 		if err == nil {
 			return strings.TrimSpace(string(data))
